@@ -359,6 +359,15 @@ div#loader {
     background-color: #dddddd;
 }
 
+/* military aircraft: red bar on the left of the row, bold ident */
+.military td:first-child {
+    box-shadow: inset 4px 0 0 #ff0000;
+}
+
+.military td:nth-child(3) {
+    font-weight: bold;
+}
+
 .plane_table_row {
     cursor: pointer;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -1331,4 +1340,8 @@ label.sourceCheckboxChecked div.sourceCheckbox {
         width: 100vw;
         height: calc(90vh - 60px);
     }
+}
+
+#military_filter {
+    margin-top: 3px;
 }

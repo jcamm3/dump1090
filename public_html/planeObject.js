@@ -129,6 +129,11 @@ PlaneObject.prototype.isFiltered = function() {
         }
     }
 
+    // military-only filter
+    if (this.filter.militaryOnly === 'filtered' && !isMilitaryAircraft(this)) {
+        return true;
+    }
+
     var dataSource = this.getDataSource();
     if (dataSource === 'uat') {
         if (!this.filter.UAT) return true;
@@ -457,6 +462,8 @@ PlaneObject.prototype.updateIcon = function() {
         var col = this.getMarkerColor();
         var opacity = 1.0;
         var outline = (this.position_from_mlat ? OutlineMlatColor : OutlineADSBColor);
+        if (isMilitaryAircraft(this))
+                outline = MilitaryOutlineColor;
         var add_stroke = (this.selected && !SelectedAllPlanes) ? ' stroke="black" stroke-width="1px"' : '';
         var baseMarker = getBaseMarker(this.category, this.icaotype, this.typeDescription, this.wtc);
         var rotation = this.track;

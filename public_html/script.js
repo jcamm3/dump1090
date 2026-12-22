@@ -392,6 +392,15 @@ function initialize() {
         	refreshTableInfo();
         });
 
+        $('#military_filter').on('click', function() {
+        	filterMilitary(true);
+        	updatePlaneFilter();
+        	deselectIfFiltered();
+        	refreshSelected();
+        	refreshHighlighted();
+        	refreshTableInfo();
+        });
+
         $('#grouptype_checkbox').on('click', function() {
                 toggleGroupByDataType(true);
         });
@@ -471,6 +480,7 @@ function initialize() {
         // Initialize settings from local storage
         filterGroundVehicles(false);
         filterBlockedMLAT(false);
+        filterMilitary(false);
         toggleAltitudeChart(false);
         toggleAllPlanes(false);
         toggleGroupByDataType(false);
@@ -1712,6 +1722,9 @@ function refreshTableInfo() {
                         if (tableplane.icao == SelectedPlane)
                                 classes += " selected";
 
+                        if (isMilitaryAircraft(tableplane))
+                                classes += " military";
+
                         if (tableplane.squawk in SpecialSquawks) {
                                 classes = classes + " " + SpecialSquawks[tableplane.squawk].cssClass;
                                 show_squawk_warning = true;
@@ -2374,6 +2387,36 @@ function filterBlockedMLAT(switchFilter) {
 	PlaneFilter.blockedMLAT = blockedMLATFilter;
 }
 
+function filterMilitary(switchFilter) {
+	if (typeof localStorage['militaryFilter'] === 'undefined') {
+		localStorage.setItem('militaryFilter', 'not_filtered');
+	}
+
+	var militaryFilter = localStorage.getItem('militaryFilter');
+	if (switchFilter === true) {
+		militaryFilter = (militaryFilter === 'not_filtered') ? 'filtered' : 'not_filtered';
+	}
+	if (militaryFilter === 'filtered') {
+		$('#military_filter').addClass('settingsCheckboxChecked');
+	} else {
+		$('#military_filter').removeClass('settingsCheckboxChecked');
+	}
+
+	localStorage.setItem('militaryFilter', militaryFilter);
+	PlaneFilter.militaryOnly = militaryFilter;
+}
+
+// Drop the selection if the selected aircraft has just been filtered out
+function deselectIfFiltered() {
+	var selectedPlane = Planes[SelectedPlane];
+	if (selectedPlane !== undefined && selectedPlane !== null && selectedPlane.isFiltered()) {
+		SelectedPlane = null;
+		selectedPlane.selected = false;
+		selectedPlane.clearLines();
+		selectedPlane.updateMarker();
+	}
+}
+
 function toggleAltitudeChart(switchToggle) {
 	if (typeof localStorage['altitudeChart'] === 'undefined') {
 		localStorage.setItem('altitudeChart','show');
@@ -2439,7 +2482,9 @@ function updatePlaneFilter() {
     var aircraftTypeFilterSet = (PlaneFilter.aircraftTypeCode == undefined) ? 0 : 1;
     var aircraftIdentFilterSet = (PlaneFilter.aircraftIdent == undefined) ? 0 : 1;
 
-    ActiveFilterCount = altitudeFilterSet + speedFilterSet + aircraftTypeFilterSet + aircraftIdentFilterSet;
+    var militaryFilterSet = (PlaneFilter.militaryOnly === 'filtered') ? 1 : 0;
+
+    ActiveFilterCount = altitudeFilterSet + speedFilterSet + aircraftTypeFilterSet + aircraftIdentFilterSet + militaryFilterSet;
 
     var filter = document.getElementById('filter_button');
     filter.style.backgroundColor = (ActiveFilterCount > 0) ? "Lime" : "#FEBC11";

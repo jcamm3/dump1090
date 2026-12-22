@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8"/>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="stylesheet" type="text/css" href="style.css?v=10.0" />
+		<link rel="stylesheet" type="text/css" href="style.css?v=11.1-mil1" />
 		<link rel="stylesheet" href="jquery/jquery-ui-1.11.4-smoothness.css" />
 		<link rel="icon" href="favicon.ico" />
 		<script src="jquery/jquery-3.0.0.min.js"></script>
@@ -23,11 +23,12 @@
 		<script type="text/javascript" src="markers.js?v=10.0"></script>
 		<script type="text/javascript" src="dbloader.js?v=10.0"></script>
 		<script type="text/javascript" src="registrations.js?v=10.0"></script>
-		<script type="text/javascript" src="planeObject.js?v=10.0"></script>
+		<script type="text/javascript" src="military.js?v=11.1-mil1"></script>
+		<script type="text/javascript" src="planeObject.js?v=11.1-mil1"></script>
 		<script type="text/javascript" src="formatter.js?v=10.0"></script>
 		<script type="text/javascript" src="flags.js?v=10.0"></script>
 		<script type="text/javascript" src="layers.js?v=10.0"></script>
-		<script type="text/javascript" src="script.js?v=10.0"></script>
+		<script type="text/javascript" src="script.js?v=11.1-mil1"></script>
 		<title>PiAware SkyAware</title>
 	</head>
 
@@ -298,6 +299,12 @@
 												<button id="aircraft_ident_filter_reset_button">Reset</button>
 											</div>
 										</form>
+									</div>
+									<div class="group">
+										<label><span class="infoBlockTitleText">Military Aircraft Only</span></label>
+										<div class="align_right">
+											<div class="settingsCheckbox" id="military_filter" title="Show only aircraft identified as military"></div>
+										</div>
 									</div>
 								</div>
 								<div id="column_select_panel" class="panel">
